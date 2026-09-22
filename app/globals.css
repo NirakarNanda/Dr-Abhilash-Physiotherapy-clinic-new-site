@@ -70,35 +70,40 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --theme-bg: #e2d7bd;
-  --theme-ink: #201c15;
-  --theme-muted: #5f5749;
-  --theme-faint: #7a6f5c;
-  --theme-label: #241e14;
-  --theme-halo: rgba(226, 215, 189, 0.92);
+  /* Anatomy in light mode is a deliberately darker warm beige, so the
+     white skeleton reads with strong contrast instead of dissolving into
+     the page the way it would on a light canvas. */
+  --theme-bg: #c8b185;
+  --theme-ink: #231d12;
+  --theme-muted: #575040;
+  --theme-faint: #6e6450;
+  --theme-label: #201a0f;
+  --theme-halo: rgba(200, 177, 133, 0.9);
   --theme-spotlight: radial-gradient(
     ellipse 62% 52% at 50% 44%,
-    rgba(143, 160, 138, 0.22),
+    rgba(143, 160, 138, 0.25),
     transparent 70%
   );
   --theme-vignette: radial-gradient(
     ellipse 125% 105% at 50% 50%,
     transparent 60%,
-    rgba(110, 92, 62, 0.18) 100%
+    rgba(96, 79, 50, 0.3) 100%
   );
   --theme-grain-opacity: 0.035;
-  --theme-track: rgba(32, 28, 21, 0.16);
-  --theme-chip-border: rgba(32, 28, 21, 0.16);
-  --theme-chip-bg: rgba(32, 28, 21, 0.045);
-  --theme-chip-text: #4a443a;
-  --theme-credit: rgba(130, 119, 100, 0.9);
-  --theme-credit-hover: #4a443a;
-  --theme-attribution-link: #4a443a;
+  --theme-track: rgba(35, 29, 18, 0.2);
+  --theme-chip-border: rgba(35, 29, 18, 0.22);
+  --theme-chip-bg: rgba(35, 29, 18, 0.06);
+  --theme-chip-text: #4b4433;
+  --theme-credit: rgba(110, 100, 80, 0.95);
+  --theme-credit-hover: #4b4433;
+  --theme-attribution-link: #4b4433;
 
-  /* Clinic pages follow the same warm beige family in light mode. */
-  --site-bg: 226 215 189;
-  --site-bg-soft: 219 207 179;
-  --site-card: 236 228 207;
+  /* Clinic pages stay a light warm beige in light mode — airy and
+     editorial, clearly distinct from the anatomy chapter's darker
+     beige, while sharing the same theme toggle and persistence. */
+  --site-bg: 243 235 217;
+  --site-bg-soft: 237 228 207;
+  --site-card: 249 243 230;
   --site-ink: 32 28 21;
   --site-ink-muted: 95 87 73;
   --site-ink-faint: 122 111 92;
@@ -106,17 +111,17 @@
   --site-line: 32 28 21;
   --site-glow: radial-gradient(
     ellipse 60% 50% at 50% 42%,
-    rgba(143, 160, 138, 0.18),
+    rgba(143, 160, 138, 0.16),
     transparent 70%
   );
   --site-vignette: radial-gradient(
     ellipse 120% 100% at 50% 50%,
     transparent 55%,
-    rgba(120, 100, 70, 0.28) 100%
+    rgba(120, 100, 70, 0.22) 100%
   );
   --site-quote-glow: radial-gradient(
     ellipse 55% 60% at 50% 50%,
-    rgba(143, 160, 138, 0.14),
+    rgba(143, 160, 138, 0.12),
     transparent 70%
   );
 }
