@@ -144,6 +144,19 @@ export const FEATURES: Feature[] = [
   },
 ];
 
+/* Clinic photos that ride with the reviews — the storefront, the treatment
+   room, Dr. Abhilash at his desk and treatment photos. The carousel uses
+   them as cover art for the review cards (round-robin), the way the
+   Behance reference uses book covers on its shelf. */
+export const REVIEW_PHOTOS: string[] = [
+  "/images/reviews/review1.jpeg",
+  "/images/reviews/review2.jpeg",
+  "/images/reviews/review3.jpg",
+  "/images/reviews/review4.jpeg",
+  "/images/reviews/review5.jpeg",
+  "/images/reviews/review6.jpeg",
+];
+
 /* Google reviews — verbatim patient reviews from the clinic's Google
    profile. The carousel reads this array, so adding a review here is all
    it takes to show it on the site. To add more: paste the reviewer's name
