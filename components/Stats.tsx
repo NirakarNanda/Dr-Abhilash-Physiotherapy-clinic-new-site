@@ -4,8 +4,8 @@ import { Reveal, StatCounter } from "@/components/ui/Reveal";
 import { CLINIC } from "@/content/site";
 
 const STATS = [
-  { end: 5, decimals: 1, suffix: "", label: "Google rating", sub: "across patient reviews" },
-  { end: 76, decimals: 0, suffix: "+", label: "Five-star reviews", sub: "and counting" },
+  { end: parseFloat(CLINIC.rating), decimals: 1, suffix: "", label: "Google rating", sub: "across patient reviews" },
+  { end: CLINIC.reviewCount, decimals: 0, suffix: "+", label: "Five-star reviews", sub: "and counting" },
   { end: 6, decimals: 0, suffix: "", label: "Specialist services", sub: "under one roof" },
 ];
 

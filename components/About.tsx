@@ -6,6 +6,10 @@ import { CLINIC } from "@/content/site";
 
 const CREDENTIALS = [
   {
+    title: "MPT (Orthopedic)",
+    body: "Postgraduate specialization in Orthopedics — advanced musculoskeletal assessment, manual therapy and rehabilitation.",
+  },
+  {
     title: "BPT — Neelachal Institute of Medical Sciences",
     body: "Graduated in Physiotherapy from the College of Physiotherapy, Bhubaneswar — a solid foundation in physical therapy principles and techniques.",
   },
@@ -34,6 +38,11 @@ export function About() {
                 </>
               }
             />
+            <Reveal delay={0.08}>
+              <p className="mt-4 text-sm font-display font-semibold uppercase tracking-label text-ivory-muted">
+                {CLINIC.doctorReg}
+              </p>
+            </Reveal>
             <Reveal delay={0.15}>
               <div className="relative mt-10 aspect-square max-w-sm overflow-hidden rounded-3xl border border-line/10 bg-coal-card">
                 <Image

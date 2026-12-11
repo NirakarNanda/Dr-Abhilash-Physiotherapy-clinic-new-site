@@ -26,9 +26,9 @@ const editorial = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Bijayalakshmi Physiotherapy Clinic (Healing Here) | Dr. Abhilash Nanda (PT), Sonepur",
+  title: "Bijayalakshmi Physiotherapy Clinic (Healing Here) | Dr. Abhilash Nanda, BPT, MPT (Orthopedic), Sonepur",
   description:
-    "Bijayalakshmi Physiotherapy Clinic (Healing Here) — personalized physiotherapy in Sonepur, Odisha by Dr. Abhilash Nanda (PT). Injury recovery, chronic pain management, sports rehabilitation and more.",
+    "Bijayalakshmi Physiotherapy Clinic (Healing Here) — personalized physiotherapy in Sonepur, Odisha by Dr. Abhilash Nanda, BPT, MPT (Orthopedic). Injury recovery, chronic pain management, sports rehabilitation and more.",
 };
 
 export default function RootLayout({

@@ -1,5 +1,8 @@
-/* Central clinic content. Phone, address and hours were sourced from the
-   clinic's public listings (Google / top-rated.online) in Sept 2026. */
+/* Central clinic content — the single source of truth for the whole site.
+   Phone, address, doctor credentials and registration are the clinic's
+   current details (confirmed Dec 2026). Every section reads from here, so
+   a change in this file updates the hero, About, Visit Us, footer, stats
+   and the reviews carousel at once — nothing is hardcoded in components. */
 
 export const CLINIC = {
   brand: "Bijayalakshmi Physiotherapy Clinic",
@@ -7,13 +10,19 @@ export const CLINIC = {
   nickname: "Healing Here",
   legalName: "Bijayalakshmi Physiotherapy Clinic",
   doctor: "Dr. Abhilash Nanda",
-  doctorSuffix: "(PT)",
+  doctorSuffix: "BPT, MPT (Orthopedic)",
+  doctorReg: "Reg-PT00369",
+  /** Interim hero portrait. TODO: swap for the generated doctor portrait
+      when it is ready — drop the file in public/images/ and update this. */
+  doctorImage: "/images/clinic-doctor.png",
   tagline:
     "Personalized treatments for injury recovery, chronic pain management, and enhanced physical performance.",
-  phoneDisplay: "+91 96589 29599",
-  phoneHref: "tel:+919658929599",
-  addressLines: ["Patabhadi, near RTO office", "Sonepur, Odisha 762017"],
+  phoneDisplay: "+91 80932 84536",
+  phoneHref: "tel:+918093284536",
+  addressLines: ["Sonepur, Patabhadi, near RTO office", "Sonepur, Odisha 767017"],
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=20.842011,83.899064",
+  googleReviewsUrl:
+    "https://www.google.com/maps/place/Bijayalakshmi+physiotherapy+clinic(Dr+Abhilash+NandaPT)/@20.8418913,83.8991438,17z/data=!4m8!3m7!1s0x3a23f330557aa273:0x34182999ff11a86f!8m2!3d20.8418913!4d83.8991438!9m1!1b1!16s%2Fg%2F11rt_sgp1x?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
   hours: [
     { days: "Monday – Saturday", time: "8:00 AM – 8:00 PM" },
     { days: "Thursday", time: "8:00 AM – 8:30 PM" },
@@ -135,9 +144,15 @@ export const FEATURES: Feature[] = [
   },
 ];
 
+/* Google reviews — verbatim patient reviews from the clinic's Google
+   profile. The carousel reads this array, so adding a review here is all
+   it takes to show it on the site. To add more: paste the reviewer's name
+   and their exact Google review text as a new entry (stars are 5 unless
+   the review says otherwise). */
 export interface Review {
   name: string;
   quote: string;
+  stars: number;
 }
 
 export const REVIEWS: Review[] = [
@@ -145,31 +160,37 @@ export const REVIEWS: Review[] = [
     name: "Dr. Niharika Jain",
     quote:
       "It's a best place with a humble physio… must visit if you are searching for a physiotherapist.",
+    stars: 5,
   },
   {
     name: "Devarushi Mishra",
     quote:
       "A very professional and meanwhile charming and friendly Dr. Abhilash Nanda fixed my lower back pain. Thank you for your excellent care — the best physiotherapy clinic in Sonpur.",
+    stars: 5,
   },
   {
     name: "Jay Shankar",
     quote:
       "The best physiotherapy clinic in Sonepur. Dr Abhilash sir is very friendly and kindhearted.",
+    stars: 5,
   },
   {
     name: "Smruti Ranjan Sahoo",
     quote:
       "Best clinic for physiotherapeutic treatment available in this locality. Skillful therapist and very well behaved.",
+    stars: 5,
   },
   {
     name: "Manas Ranjan Jyotish",
     quote:
       "It was a great visit. Been suffering from shoulder pain due to a sports injury — feeling relaxed now. Worth recommending.",
+    stars: 5,
   },
   {
     name: "Roshan Samal",
     quote:
       "Cherry on top is that they even call you afterwards for checking your condition.",
+    stars: 5,
   },
 ];
 

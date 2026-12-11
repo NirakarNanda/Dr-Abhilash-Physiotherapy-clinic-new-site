@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/Navbar";
-import { Hero3D } from "@/components/Hero3D";
+import { HeroDoctor } from "@/components/HeroDoctor";
 import { Stats } from "@/components/Stats";
 import { Statement } from "@/components/Statement";
 import { Steps } from "@/components/Steps";
@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <main className="bg-coal text-ivory">
       <Navbar />
-      <Hero3D />
+      <HeroDoctor />
       <Stats />
       <Statement />
       <Steps />
