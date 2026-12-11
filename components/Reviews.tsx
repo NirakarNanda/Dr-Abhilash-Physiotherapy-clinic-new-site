@@ -93,6 +93,7 @@ export function Reviews() {
                 <span className="text-sm font-medium text-ivory-muted">
                   {review.name}
                 </span>
+                <span className="text-xs text-ivory-faint">· {review.when}</span>
                 <span className="ml-auto text-xs text-ivory-faint">
                   {index + 1} / {total}
                 </span>
