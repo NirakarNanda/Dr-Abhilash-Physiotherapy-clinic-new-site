@@ -72,6 +72,20 @@ export function VisitUs() {
             </div>
           </Reveal>
         </div>
+
+        {/* live map, right under the address + hours */}
+        <Reveal delay={0.15}>
+          <div className="mt-5 overflow-hidden rounded-2xl border border-line/10 bg-coal-card">
+            <iframe
+              src={CLINIC.mapsEmbedUrl}
+              title="Map — Bijayalakshmi Physiotherapy Clinic, Patabhadi, Sonepur"
+              className="h-[380px] w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
