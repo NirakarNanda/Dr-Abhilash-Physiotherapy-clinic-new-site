@@ -34,13 +34,30 @@ function VideoCard({ video, index }: { video: VideoEntry; index: number }) {
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : video.thumbnail ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={video.thumbnail}
-              alt=""
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+            /* External video (e.g. Google Maps) — thumbnail + play button
+               that opens the video where it lives. Maps gives no mp4. */
+            <a
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute inset-0 block"
+              aria-label={`Watch ${video.title} on Google Maps (opens in a new tab)`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={video.thumbnail}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-accent/40 bg-black/50 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-accent" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5z" />
+                  </svg>
+                </span>
+              </span>
+            </a>
           ) : (
             <a
               href={video.url}
@@ -59,6 +76,11 @@ function VideoCard({ video, index }: { video: VideoEntry; index: number }) {
           <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-[10px] font-display font-semibold uppercase tracking-label text-ivory backdrop-blur-sm">
             {String(index + 1).padStart(2, "0")}
           </span>
+          {video.duration && (
+            <span className="pointer-events-none absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1 text-[10px] font-display font-semibold tracking-label text-ivory backdrop-blur-sm">
+              {video.duration}
+            </span>
+          )}
         </div>
         <div className="p-6">
           <h3 className="font-editorial text-xl text-ivory">{video.title}</h3>
