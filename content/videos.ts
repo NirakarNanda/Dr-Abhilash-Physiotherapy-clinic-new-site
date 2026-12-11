@@ -28,6 +28,111 @@ export interface VideoEntry {
 }
 
 export const VIDEOS: VideoEntry[] = [
+  /* Recovery videos from the clinic's own archive (Healing_Here repo,
+     public/assets/acheivements) — resized to 360p for the web (72 MB ->
+     ~21 MB total) and copied to /public/videos with clean filenames.
+     Each card carries the recovery story: what happened, how many
+     sessions/days it took where recorded, and how it was managed.
+     Where the archive records no session count, none is claimed. */
+  {
+    id: "stroke-rehab-1",
+    title: "Stroke Rehab — Initial Assessment",
+    description:
+      "Stroke rehab, part 1. Dr. Abhilash assesses the patient and builds a tailored rehabilitation plan — the foundation of the whole recovery.",
+    url: "/videos/stroke-rehab-1.mp4",
+    thumbnail: "/videos/posters/stroke-rehab-1.jpg",
+    duration: "0:24",
+  },
+  {
+    id: "stroke-rehab-2",
+    title: "Stroke Rehab — Mid-Treatment Progress",
+    description:
+      "Stroke rehab, part 2. Targeted exercises and therapies — the patient walks with a walker as mobility and strength come back.",
+    url: "/videos/stroke-rehab-2.mp4",
+    thumbnail: "/videos/posters/stroke-rehab-2.jpg",
+    duration: "0:38",
+  },
+  {
+    id: "stroke-rehab-3",
+    title: "Stroke Rehab — Final Recovery Stage",
+    description:
+      "Stroke rehab, part 3. Walking with a walker, supported by Dr. Abhilash — restored function after dedicated physiotherapy.",
+    url: "/videos/stroke-rehab-3.mp4",
+    thumbnail: "/videos/posters/stroke-rehab-3.jpg",
+    duration: "0:43",
+  },
+  {
+    id: "pivd",
+    title: "Successful Treatment of a PIVD Case",
+    description:
+      "Prolapsed Intervertebral Disc — a challenging spinal case. The patient walks again with a walker after treatment under Dr. Abhilash's guidance.",
+    url: "/videos/pivd.mp4",
+    thumbnail: "/videos/posters/pivd.jpg",
+    duration: "1:20",
+  },
+  {
+    id: "vertebrae-pivd-2-sessions",
+    title: "PIVD — Results After Just 2 Sessions",
+    description:
+      "Prolapsed Intervertebral Disc treated with specialized physiotherapy — remarkable improvement in only two sessions.",
+    url: "/videos/vertebrae.mp4",
+    thumbnail: "/videos/posters/vertebrae.jpg",
+    duration: "0:24",
+  },
+  {
+    id: "brachial-plexus-20-sessions",
+    title: "Brachial Plexus Injury — Progress After 20 Sessions",
+    description:
+      "Brachial plexus injury. 20 focused, personalized physiotherapy sessions rebuilt strength and mobility in the patient's arm.",
+    url: "/videos/brachial-plexus-injury.mp4",
+    thumbnail: "/videos/posters/brachial-plexus-injury.jpg",
+    duration: "0:24",
+  },
+  {
+    id: "stroke-craniotomy-rehab",
+    title: "Stroke Craniotomy Rehabilitation",
+    description:
+      "The patient came two months after a stroke craniotomy. Specialized physiotherapy improved motor skills, mobility and overall function.",
+    url: "/videos/stroke-rehab.mp4",
+    thumbnail: "/videos/posters/stroke-rehab.jpg",
+    duration: "0:22",
+  },
+  {
+    id: "rotator-cuff-recovery",
+    title: "Rotator Cuff Injury — Patient Success Story",
+    description:
+      "Rotator cuff injury. Specialized physiotherapy restored shoulder mobility and eased pain — the patient raises his arm overhead again.",
+    url: "/videos/frozen-shoulder.mp4",
+    thumbnail: "/videos/posters/frozen-shoulder.jpg",
+    duration: "0:25",
+  },
+  {
+    id: "alcohol-myopathy-rehab",
+    title: "Rehabilitation of Alcohol Myopathy",
+    description:
+      "Alcohol myopathy. A comprehensive physiotherapy approach to muscle weakness — rebuilding strength and everyday function.",
+    url: "/videos/alcohol-myopathy.mp4",
+    thumbnail: "/videos/posters/alcohol-myopathy.jpg",
+    duration: "0:45",
+  },
+  {
+    id: "bells-palsy-exercises",
+    title: "Bell's Palsy — Facial Exercises",
+    description:
+      "Bell's palsy. A young patient practising facial muscle movements as part of recovery. Session count not recorded for this case.",
+    url: "/videos/bells-palsy.mp4",
+    thumbnail: "/videos/posters/bells-palsy.jpg",
+    duration: "0:24",
+  },
+  {
+    id: "total-knee-replacement-standing",
+    title: "Total Knee Replacement — Standing Again",
+    description:
+      "Total knee replacement. An elderly patient standing and bearing weight after surgery. Session count not recorded for this case.",
+    url: "/videos/total-knee-replacement.mp4",
+    thumbnail: "/videos/posters/total-knee-replacement.jpg",
+    duration: "0:07",
+  },
   /* Recovery videos from the clinic's Google Maps listing, collected
      2026-12-11 (5 videos, all uploaded by the clinic itself). Maps
      plays these only in its own viewer and gives no direct .mp4, so each

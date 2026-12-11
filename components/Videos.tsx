@@ -31,7 +31,7 @@ function VideoCard({ video, index }: { video: VideoEntry; index: number }) {
               controls
               preload="metadata"
               poster={video.thumbnail}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full bg-black object-contain"
             />
           ) : video.thumbnail ? (
             /* External video (e.g. Google Maps) — thumbnail + play button
