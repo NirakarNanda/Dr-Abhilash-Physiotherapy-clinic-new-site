@@ -233,3 +233,64 @@ button:focus-visible {
 ::-webkit-scrollbar-thumb:hover {
   background: #a8b7a1;
 }
+
+/* Landing hero mood per theme: dark photographic clinic in dark theme,
+   bright beige clinic in light theme. HeroDoctor reads these variables
+   so text, gradients, buttons and the desk re-tone with the backdrop. */
+:root {
+  --hero-bg: #0a0f0e;
+  --hero-ink: #f4f1ea;
+  --hero-muted: #d8d4cb;
+  --hero-accent: #a8b7a1;
+  --hero-btn-bg: #f4f1ea;
+  --hero-btn-ink: #101613;
+  --hero-btn-hover: #a8b7a1;
+  --hero-line: rgba(255, 255, 255, 0.25);
+  --hero-wave: #7d9b84;
+  --hero-chip: rgba(0, 0, 0, 0.1);
+  --hero-grad: linear-gradient(
+    to right,
+    rgba(6, 12, 11, 0.88) 0%,
+    rgba(6, 12, 11, 0.62) 38%,
+    rgba(6, 12, 11, 0.08) 68%,
+    rgba(6, 12, 11, 0.18) 100%
+  );
+  --hero-grad-bottom: linear-gradient(to top, rgba(6, 12, 11, 0.72), transparent);
+  --hero-grad-top: linear-gradient(to bottom, rgba(6, 12, 11, 0.55), transparent);
+  --hero-desk-filter: brightness(0.84) saturate(0.92)
+    drop-shadow(0 -16px 34px rgba(0, 0, 0, 0.45));
+}
+
+[data-theme="light"] {
+  --hero-bg: #f3ebda;
+  --hero-ink: #201c15;
+  --hero-muted: #4b4433;
+  --hero-accent: #5c6e58;
+  --hero-btn-bg: #201c15;
+  --hero-btn-ink: #f7f2e7;
+  --hero-btn-hover: #5c6e58;
+  --hero-line: rgba(32, 28, 21, 0.28);
+  --hero-wave: #7d9b84;
+  --hero-chip: rgba(255, 255, 255, 0.35);
+  --hero-grad: linear-gradient(
+    to right,
+    rgba(247, 242, 231, 0.92) 0%,
+    rgba(247, 242, 231, 0.55) 38%,
+    rgba(247, 242, 231, 0) 68%,
+    rgba(247, 242, 231, 0.1) 100%
+  );
+  --hero-grad-bottom: linear-gradient(to top, rgba(243, 235, 217, 0.55), transparent);
+  --hero-grad-top: linear-gradient(to bottom, rgba(247, 242, 231, 0.65), transparent);
+  --hero-desk-filter: brightness(1) saturate(0.95)
+    drop-shadow(0 -14px 28px rgba(90, 70, 40, 0.25));
+}
+
+.hero-bg-light {
+  display: none;
+}
+[data-theme="light"] .hero-bg-light {
+  display: block;
+}
+[data-theme="light"] .hero-bg-dark {
+  display: none;
+}

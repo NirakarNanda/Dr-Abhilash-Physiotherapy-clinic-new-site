@@ -4,105 +4,169 @@ import Image from "next/image";
 import { CLINIC } from "@/content/site";
 
 /**
- * Landing hero — the doctor, not the skeleton.
+ * Landing hero — full-bleed clinic setting, doctor seated on the right.
  *
+ * Layered composition: the empty clinic-interior backdrop
+ * (CLINIC.heroBackground — plant, warm lamp, shelving) sits behind a
+ * cutout of Dr. Abhilash's own portrait (CLINIC.doctorImage, black
+ * background removed, face untouched), blended into the scene with
+ * gradients instead of a card. Headline copy stays live text from
+ * content/site.ts. The backdrop mood follows the theme — dark clinic
+ * in dark theme, bright beige clinic in light theme — via the
+ * --hero-* variables in globals.css.
  * The 3D skeleton still lives at /anatomy ("Explore 3D anatomy" below).
- * The portrait here is CLINIC.doctorImage — currently the clinic photo;
- * swap it for the generated doctor portrait when it is ready (see
- * content/site.ts).
  */
 export function HeroDoctor() {
   return (
-    <section id="top" className="relative overflow-hidden bg-coal">
-      {/* ambient backdrop */}
+    <section id="top" className="relative overflow-hidden bg-[var(--hero-bg)]">
+      {/* clinic-interior backdrop */}
+      <Image
+        src={CLINIC.heroBackground}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="hero-bg-dark object-cover object-[78%_center]"
+        aria-hidden="true"
+      />
+      <Image
+        src={CLINIC.heroBackgroundLight}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="hero-bg-light object-cover object-[78%_center]"
+        aria-hidden="true"
+      />
+      {/* readability gradients: dark on the text side, fade at the base */}
       <div
         className="absolute inset-0"
-        style={{ background: "var(--site-glow)" }}
+        style={{
+          background: "var(--hero-grad)",
+        }}
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0"
-        style={{ background: "var(--site-vignette)" }}
+        className="absolute inset-x-0 bottom-0 h-40"
+        style={{
+          background: "var(--hero-grad-bottom)",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-x-0 top-0 h-28"
+        style={{
+          background: "var(--hero-grad-top)",
+        }}
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-content items-center gap-12 px-6 pb-20 pt-28 md:px-16 md:pb-28 md:pt-36 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-        {/* headline */}
-        <div>
-          <p className="flex items-center gap-3 text-[11px] font-display font-semibold uppercase tracking-label text-accent">
-            <span className="inline-block h-px w-10 bg-accent/70" aria-hidden="true" />
-            {CLINIC.legalName} · Sonepur, Odisha
-          </p>
-          <h1 className="mt-6 font-editorial leading-[0.95] text-ivory">
-            <span className="block text-[19vw] md:text-[9.5rem]">Healing</span>
-            <span className="block text-[19vw] italic text-accent md:text-[9.5rem]">Here</span>
+      {/* fine wave lines, bottom-left */}
+      <svg
+        className="pointer-events-none absolute -bottom-6 left-0 h-44 w-[34rem] max-w-none text-[var(--hero-wave)] opacity-30"
+        viewBox="0 0 560 180"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        aria-hidden="true"
+      >
+        <path d="M-20 150 C 120 60, 260 190, 420 90 S 560 40, 600 70" />
+        <path d="M-20 170 C 130 85, 270 205, 430 110 S 560 65, 600 92" />
+        <path d="M-20 130 C 110 40, 250 170, 410 72 S 555 20, 600 48" />
+      </svg>
+
+      {/* headline */}
+      <div className="relative z-10 mx-auto max-w-content px-6 pb-4 pt-28 md:px-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-24 lg:pt-32">
+        <div className="max-w-xl">
+          <h1 className="font-editorial leading-[0.95] text-[var(--hero-ink)]">
+            <span className="block text-[19vw] md:text-[8.5rem]">Healing</span>
+            <span className="flex items-center gap-6 text-[19vw] italic text-[var(--hero-accent)] md:text-[8.5rem]">
+              Here
+              <span
+                className="mt-4 hidden h-px w-28 bg-[var(--hero-accent)] opacity-70 sm:block"
+                aria-hidden="true"
+              />
+            </span>
           </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-ivory-muted md:text-lg">
+          <p className="mt-7 max-w-md text-base leading-relaxed text-[var(--hero-muted)] md:text-lg">
             {CLINIC.tagline}
           </p>
-          <p className="mt-6 text-sm font-display font-semibold uppercase tracking-label text-ivory">
+          <p className="mt-7 text-sm font-display font-semibold uppercase tracking-label text-[var(--hero-ink)]">
             {CLINIC.doctor} · {CLINIC.doctorSuffix}
-            <span className="mt-1 block text-xs normal-case tracking-normal text-ivory-faint">
+            <span className="mt-1.5 block text-xs font-medium normal-case tracking-normal text-[var(--hero-accent)]">
               {CLINIC.doctorReg}
             </span>
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#appointment"
-              className="rounded-full bg-ivory px-7 py-3.5 text-xs font-display font-bold uppercase tracking-label text-coal transition-colors hover:bg-accent"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[var(--hero-btn-bg)] px-7 py-3.5 text-xs font-display font-bold uppercase tracking-label text-[var(--hero-btn-ink)] transition-colors hover:bg-[var(--hero-btn-hover)]"
             >
               Book an appointment
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h15M13 6l6 6-6 6" />
+              </svg>
             </a>
             <a
               href="/anatomy"
-              className="rounded-full border border-line/20 px-7 py-3.5 text-xs font-display font-bold uppercase tracking-label text-ivory transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--hero-line)] bg-[var(--hero-chip)] px-7 py-3.5 text-xs font-display font-bold uppercase tracking-label text-[var(--hero-ink)] backdrop-blur-sm transition-colors hover:border-[var(--hero-accent)] hover:text-[var(--hero-accent)]"
             >
               Explore 3D anatomy
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" />
+                <path d="M12 12 20 7.5M12 12v9M12 12 4 7.5" />
+              </svg>
             </a>
           </div>
         </div>
-
-        {/* doctor portrait */}
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line/10 bg-coal-card">
-            <Image
-              src={CLINIC.doctorImage}
-              alt={`${CLINIC.doctor}, ${CLINIC.doctorSuffix} — ${CLINIC.brand}`}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 520px"
-              className="object-cover"
-            />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(to top, rgba(10,11,13,0.55), transparent 55%)",
-              }}
-              aria-hidden="true"
-            />
-            <p className="absolute bottom-5 left-6 right-6 font-editorial text-lg italic text-ivory">
-              “Care that treats the person, not just the pain.”
-            </p>
-          </div>
-          {/* glass credential chip */}
-          <div className="absolute -bottom-5 left-6 rounded-2xl border border-white/10 bg-white/[0.07] px-5 py-4 shadow-[0_8px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl md:left-8">
-            <p className="font-editorial text-lg text-ivory">{CLINIC.doctor}</p>
-            <p className="mt-0.5 text-xs text-ivory-muted">
-              {CLINIC.doctorSuffix} · {CLINIC.doctorReg}
-            </p>
-          </div>
-        </div>
+      </div>
+      {/* doctor cutout — seated into the setting, no card */}
+      <div className="pointer-events-none relative z-[5] mx-auto -mb-2 mt-2 w-[min(94vw,500px)] lg:absolute lg:bottom-0 lg:right-[4%] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[min(45vw,680px)]">
+        <Image
+          src={CLINIC.doctorImage}
+          alt={`${CLINIC.doctor}, ${CLINIC.doctorSuffix} — ${CLINIC.brand}`}
+          width={1053}
+          height={1140}
+          priority
+          sizes="(max-width: 1024px) 94vw, 700px"
+          className="h-auto w-full drop-shadow-[0_24px_50px_rgba(0,0,0,0.55)]"
+        />
       </div>
 
-      {/* scroll hint */}
-      <div className="relative flex flex-col items-center gap-3 pb-8" aria-hidden="true">
-        <p className="text-[10px] font-display uppercase tracking-label text-ivory-faint">
-          Scroll to explore
-        </p>
-        <span className="block h-10 w-px overflow-hidden bg-line/10">
-          <span className="animate-scroll-hint block h-1/4 w-px bg-accent" />
-        </span>
+
+      {/* foreground consultation desk — in front of the doctor, like his
+          real desk: iPad on a stand with skeleton/anatomy research, notebook, papers */}
+      <div className="pointer-events-none absolute bottom-0 right-[-38%] z-[6] w-[155vw] sm:right-[-18%] sm:w-[115vw] lg:right-0 lg:w-[min(66vw,1080px)]">
+        <Image
+          src={CLINIC.heroDesk}
+          alt=""
+          width={2048}
+          height={793}
+          priority
+          sizes="(max-width: 1024px) 155vw, 1140px"
+          className="h-auto w-full [filter:var(--hero-desk-filter)] [mask-image:linear-gradient(to_right,transparent,black_9%)]"
+          aria-hidden="true"
+        />
       </div>
     </section>
   );

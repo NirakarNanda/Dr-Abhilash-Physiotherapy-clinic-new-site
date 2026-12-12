@@ -12,9 +12,17 @@ export const CLINIC = {
   doctor: "Dr. Abhilash Nanda",
   doctorSuffix: "BPT, MPT (Orthopedic)",
   doctorReg: "Reg-PT00369",
-  /** Interim hero portrait. TODO: swap for the generated doctor portrait
-      when it is ready — drop the file in public/images/ and update this. */
-  doctorImage: "/images/clinic-doctor.png",
+  /** Hero portrait of Dr. Abhilash — his supplied photo with the black
+      background removed (face untouched), composited over heroBackground. */
+  doctorImage: "/images/dr-abhilash-cutout.webp",
+  /** Empty clinic-interior backdrop for the hero (plant, lamp, shelving). */
+  heroBackground: "/images/hero-clinic-bg.webp",
+  /** Light-theme version of the hero backdrop (bright beige clinic). */
+  heroBackgroundLight: "/images/hero-clinic-bg-light.webp",
+  /** Foreground consultation desk layered in front of the doctor, like his
+      real desk: iPad on a stand showing minimal skeleton/anatomy research,
+      notebook and papers; front panel fills the bottom-right corner. */
+  heroDesk: "/images/hero-desk.webp",
   tagline:
     "Personalized treatments for injury recovery, chronic pain management, and enhanced physical performance.",
   phoneDisplay: "+91 80932 84536",

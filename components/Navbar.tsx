@@ -26,6 +26,10 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  /* Over the dark hero (before scrolling, dark theme) the nav stays
+     light; in light theme the hero backdrop is light too, so the theme
+     tokens already read correctly there and once scrolled. */
+  const onHero = !scrolled && !open && theme === "dark";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -53,10 +57,10 @@ export function Navbar() {
             />
           </span>
           <span className="leading-none">
-            <span className="block font-display text-sm font-bold tracking-wide text-ivory">
+            <span className={`block font-display text-sm font-bold tracking-wide ${onHero ? "text-[#f4f1ea]" : "text-ivory"}`}>
               BIJAYALAKSHMI
             </span>
-            <span className="mt-1 block text-[10px] font-display uppercase tracking-label text-ivory-faint">
+            <span className={`mt-1 block text-[10px] font-display uppercase tracking-label ${onHero ? "text-[#b9c4b2]" : "text-ivory-faint"}`}>
               Physiotherapy Clinic
             </span>
           </span>
@@ -69,8 +73,12 @@ export function Navbar() {
                 href={link.href}
                 className={`text-[11px] font-display font-medium uppercase tracking-label transition-colors ${
                   link.label === "3D Anatomy"
-                    ? "text-accent hover:text-ivory"
-                    : "text-ivory-muted hover:text-ivory"
+                    ? onHero
+                      ? "text-[#a8b7a1] hover:text-[#f4f1ea]"
+                      : "text-accent hover:text-ivory"
+                    : onHero
+                      ? "text-[#d8d4cb] hover:text-[#f4f1ea]"
+                      : "text-ivory-muted hover:text-ivory"
                 }`}
               >
                 {link.label}
@@ -85,14 +93,22 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line/20 text-ivory transition-colors hover:border-line/50"
+            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${onHero ? "border-white/25 text-[#f4f1ea] hover:border-white/50" : "border-line/20 text-ivory hover:border-line/50"}`}
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
           <a
             href="#appointment"
-            className="hidden rounded-full bg-ivory px-5 py-2.5 text-[11px] font-display font-bold uppercase tracking-label text-coal transition-colors hover:bg-accent sm:inline-block"
+            className={`hidden items-center gap-2 rounded-full px-5 py-2.5 text-[11px] font-display font-bold uppercase tracking-label transition-colors sm:inline-flex ${
+              onHero
+                ? "bg-[#f4f1ea] text-[#101613] hover:bg-[#a8b7a1]"
+                : "bg-ivory text-coal hover:bg-accent"
+            }`}
           >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M3 10h18M8 3v4M16 3v4" />
+            </svg>
             Book appointment
           </a>
           <button
@@ -100,7 +116,7 @@ export function Navbar() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line/15 text-ivory lg:hidden"
+            className={`flex h-10 w-10 items-center justify-center rounded-full border lg:hidden ${onHero ? "border-white/25 text-[#f4f1ea]" : "border-line/15 text-ivory"}`}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
               {open ? (
