@@ -156,7 +156,7 @@ export function HeroDoctor() {
 
       {/* foreground consultation desk — in front of the doctor, like his
           real desk: iPad on a stand with skeleton/anatomy research, notebook, papers */}
-      <div className="pointer-events-none absolute bottom-0 right-[-38%] z-[6] w-[155vw] sm:right-[-18%] sm:w-[115vw] lg:right-0 lg:w-[min(66vw,1080px)]">
+      <div className="pointer-events-none absolute bottom-0 right-[-38%] z-[6] w-[155vw] sm:right-[-18%] sm:w-[115vw] lg:right-[-11%] lg:w-[min(63vw,1040px)]">
         <Image
           src={CLINIC.heroDesk}
           alt=""
