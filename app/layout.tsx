@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
-import { Manrope, Inter, Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
-const display = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
+/* Self-hosted variable fonts — build works offline / behind proxies
+   (next/font/google fetches at build time and fails without network). */
+const display = localFont({
+  src: "./fonts/Manrope-var.woff2",
+  weight: "400 800",
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const body = localFont({
+  src: "./fonts/Inter-var.woff2",
+  weight: "400 600",
   variable: "--font-body",
   display: "swap",
 });
 
-const editorial = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const editorial = localFont({
+  src: [
+    { path: "./fonts/Fraunces-var.woff2", style: "normal" },
+    { path: "./fonts/Fraunces-var-italic.woff2", style: "italic" },
+  ],
+  weight: "400 600",
   variable: "--font-editorial",
   display: "swap",
 });
