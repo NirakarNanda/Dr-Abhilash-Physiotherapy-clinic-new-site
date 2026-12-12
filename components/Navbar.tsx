@@ -66,7 +66,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-7 [text-shadow:0_1px_14px_rgb(var(--site-bg)/0.45)] lg:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.label}>
               <a
@@ -93,7 +93,7 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${onHero ? "border-white/25 text-[#f4f1ea] hover:border-white/50" : "border-line/20 text-ivory hover:border-line/50"}`}
+            className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-sm backdrop-blur transition-colors ${onHero ? "border-white/30 bg-black/35 text-[#f4f1ea] hover:border-white/60" : "border-line/25 bg-[rgb(var(--site-bg)/0.7)] text-ivory hover:border-line/50"}`}
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>

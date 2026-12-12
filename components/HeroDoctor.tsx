@@ -141,14 +141,14 @@ export function HeroDoctor() {
         </div>
       </div>
       {/* doctor cutout — seated into the setting, no card */}
-      <div className="pointer-events-none relative z-[5] mx-auto -mb-2 mt-2 w-[min(94vw,500px)] lg:absolute lg:bottom-0 lg:right-[4%] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[min(45vw,680px)]">
+      <div className="pointer-events-none relative z-[5] mx-auto -mb-2 mt-2 w-[min(94vw,500px)] lg:absolute lg:bottom-0 lg:right-[4%] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[min(43vw,640px,74vh)]">
         <Image
           src={CLINIC.doctorImage}
           alt={`${CLINIC.doctor}, ${CLINIC.doctorSuffix} — ${CLINIC.brand}`}
-          width={1053}
-          height={1140}
+          width={994}
+          height={1146}
           priority
-          sizes="(max-width: 1024px) 94vw, 700px"
+          sizes="(max-width: 1024px) 94vw, 640px"
           className="h-auto w-full drop-shadow-[0_24px_50px_rgba(0,0,0,0.55)]"
         />
       </div>
