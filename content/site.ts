@@ -14,9 +14,8 @@ export const CLINIC = {
   doctorReg: "Reg-PT00369",
   /** Hero portrait of Dr. Abhilash — his supplied photo with the black
       background removed (face untouched), composited over heroBackground. */
-  doctorImage: "/images/dr-abhilash-cutout.webp",
-  /** Light-theme portrait cutout (bright setting, background removed). */
-  doctorImageLight: "/images/dr-abhilash-cutout-light.webp",
+  /** Single hero portrait cutout (background removed), both themes. */
+  doctorImage: "/images/dr-abhilash-cutout-single.webp",
   /** Empty clinic-interior backdrop for the hero (plant, lamp, shelving). */
   heroBackground: "/images/hero-clinic-bg.webp",
   /** Light-theme version of the hero backdrop (bright beige clinic). */
