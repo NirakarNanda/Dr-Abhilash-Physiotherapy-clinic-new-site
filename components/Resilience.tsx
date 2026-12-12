@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, SectionHeading, ParallaxImage } from "@/components/ui/Reveal";
+import { Reveal, SectionHeading } from "@/components/ui/Reveal";
 import { RESILIENCE } from "@/content/site";
 
 export function Resilience() {
@@ -25,19 +25,29 @@ export function Resilience() {
         <div className="mt-14 grid gap-5 md:mt-20 lg:grid-cols-2">
           {RESILIENCE.panels.map((panel, i) => (
             <Reveal key={panel.title} delay={0.08 * i} className="h-full">
-              <article className="h-full overflow-hidden rounded-3xl border border-line/10 bg-coal-card transition-colors duration-500 hover:border-accent/30">
-                <div className="relative">
-                  <ParallaxImage
+              <article className="group h-full overflow-hidden rounded-3xl border border-line/10 bg-coal-card transition-colors duration-500 hover:border-accent/30">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-coal-soft">
+                  {/* blurred fill so the full photo fits without cropping */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={panel.src}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={panel.src}
                     alt={panel.alt}
-                    className="aspect-[4/3] w-full"
-                    amount={10}
+                    loading="lazy"
+                    className="relative h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                   <div
                     className="pointer-events-none absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(10,11,13,0.72), transparent 60%)",
+                        "linear-gradient(to top, rgba(10,11,13,0.35), transparent 45%)",
                     }}
                     aria-hidden="true"
                   />

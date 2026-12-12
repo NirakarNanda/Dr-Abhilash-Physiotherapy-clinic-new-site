@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { CLINIC } from "@/content/site";
 
@@ -17,6 +18,7 @@ import { CLINIC } from "@/content/site";
  * The 3D skeleton still lives at /anatomy ("Explore 3D anatomy" below).
  */
 export function HeroDoctor() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   return (
     <section id="top" className="relative overflow-hidden bg-[var(--hero-bg)]">
       {/* clinic-interior backdrop */}
@@ -91,12 +93,6 @@ export function HeroDoctor() {
           <p className="mt-7 max-w-md text-base leading-relaxed text-[var(--hero-muted)] md:text-lg">
             {CLINIC.tagline}
           </p>
-          <p className="mt-7 text-sm font-display font-semibold uppercase tracking-label text-[var(--hero-ink)]">
-            {CLINIC.doctor} · {CLINIC.doctorSuffix}
-            <span className="mt-1.5 block text-xs font-medium normal-case tracking-normal text-[var(--hero-accent)]">
-              {CLINIC.doctorReg}
-            </span>
-          </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#appointment"
@@ -149,7 +145,16 @@ export function HeroDoctor() {
           height={1146}
           priority
           sizes="(max-width: 1024px) 94vw, 640px"
-          className="h-auto w-full drop-shadow-[0_24px_50px_rgba(0,0,0,0.55)]"
+          className="hero-bg-dark h-auto w-full drop-shadow-[0_18px_36px_rgba(0,0,0,0.35)]"
+        />
+        <Image
+          src={CLINIC.doctorImageLight}
+          alt={`${CLINIC.doctor}, ${CLINIC.doctorSuffix} — ${CLINIC.brand}`}
+          width={983}
+          height={1126}
+          priority
+          sizes="(max-width: 1024px) 94vw, 640px"
+          className="hero-bg-light h-auto w-full drop-shadow-[0_18px_36px_rgba(90,70,40,0.3)]"
         />
       </div>
 
@@ -168,6 +173,118 @@ export function HeroDoctor() {
           aria-hidden="true"
         />
       </div>
+
+      {/* floating glass chips over the desk */}
+      {/* glass doctor card near the desk — 3D tilt on hover */}
+      <div
+        className="absolute bottom-4 left-4 right-4 z-[8] sm:right-auto sm:w-[355px] lg:bottom-[5%] lg:left-auto lg:right-[36%]"
+        style={{ perspective: "900px" }}
+        onMouseMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          setTilt({
+            x: ((e.clientY - r.top) / r.height - 0.5) * -10,
+            y: ((e.clientX - r.left) / r.width - 0.5) * 12,
+          });
+        }}
+        onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      >
+        <div
+          className="relative overflow-hidden rounded-3xl border border-[var(--hero-glass-border)] bg-[var(--hero-glass-bg)] p-5 shadow-[0_30px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-transform duration-200 ease-out"
+          style={{
+            transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+            transformStyle: "preserve-3d",
+          }}
+        >
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--hero-glass-shine) 0%, transparent 45%)",
+            }}
+            aria-hidden="true"
+          />
+          <p className="relative text-[10px] font-display font-bold uppercase tracking-label text-[var(--hero-accent)]">
+            Your physiotherapist
+          </p>
+          <p className="relative mt-2 text-base font-display font-bold uppercase tracking-wide text-[var(--hero-ink)]">
+            {CLINIC.doctor} · {CLINIC.doctorSuffix}
+          </p>
+          <div className="relative mt-3">
+            <span className="rounded-full border border-[var(--hero-glass-border)] px-3 py-1 text-[11px] font-display font-semibold tracking-wide text-[var(--hero-accent)]">
+              {CLINIC.doctorReg}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* glass Google reviews card on the desk front, right side */}
+      <a
+        href={CLINIC.googleReviewsUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="animate-hero-float-slow group absolute bottom-[5%] right-[3.5%] z-[8] hidden w-[295px] lg:block"
+        aria-label={`${CLINIC.rating} from ${CLINIC.reviewCount} Google reviews — read them on Google`}
+      >
+        <div className="relative overflow-hidden rounded-3xl border border-[var(--hero-glass-border)] bg-[var(--hero-glass-bg)] p-5 shadow-[0_30px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-transform duration-300 group-hover:-translate-y-1.5">
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--hero-glass-shine) 0%, transparent 45%)",
+            }}
+            aria-hidden="true"
+          />
+          <div className="relative flex items-center justify-between">
+            <span className="flex items-center gap-2 text-[10px] font-display font-bold uppercase tracking-label text-[var(--hero-muted)]">
+              <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/>
+                <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/>
+                <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/>
+                <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9Z"/>
+              </svg>
+              Google reviews
+            </span>
+            <span className="text-[11px] font-display font-bold text-[var(--hero-accent)] transition-transform duration-300 group-hover:translate-x-0.5">
+              Read →
+            </span>
+          </div>
+          <div className="relative mt-3 flex items-end gap-3">
+            <span className="font-editorial text-5xl leading-none text-[var(--hero-ink)]">
+              {CLINIC.rating}
+            </span>
+            <span className="pb-1">
+              <span className="block text-sm tracking-[0.2em] text-amber-400" aria-hidden="true">
+                ★★★★★
+              </span>
+              <span className="mt-1 block text-xs text-[var(--hero-muted)]">
+                {CLINIC.reviewCount} patient reviews
+              </span>
+            </span>
+          </div>
+          <div className="relative mt-4 flex items-center justify-between border-t border-[var(--hero-glass-border)] pt-3">
+            <span className="flex -space-x-2" aria-hidden="true">
+              {["S", "R", "P", "A"].map((initial, i) => (
+                <span
+                  key={initial}
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--hero-glass-border)] text-[10px] font-display font-bold text-white"
+                  style={{
+                    background: ["#5c6e58", "#b07d4f", "#4f6f8f", "#8f5c6e"][i],
+                  }}
+                >
+                  {initial}
+                </span>
+              ))}
+            </span>
+            <span className="flex items-center gap-1.5 text-[11px] font-display font-semibold tracking-wide text-[var(--hero-muted)]">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--hero-accent)]" aria-hidden="true">
+                <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" />
+                <circle cx="12" cy="10" r="2.6" />
+              </svg>
+              Sonepur, Odisha
+            </span>
+          </div>
+        </div>
+      </a>
     </section>
   );
 }

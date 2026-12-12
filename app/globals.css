@@ -294,3 +294,31 @@ button:focus-visible {
 [data-theme="light"] .hero-bg-dark {
   display: none;
 }
+
+/* Hero glass card/chips over the desk, per theme. */
+:root {
+  --hero-glass-bg: rgba(16, 24, 22, 0.42);
+  --hero-glass-border: rgba(255, 255, 255, 0.22);
+  --hero-glass-shine: rgba(255, 255, 255, 0.16);
+}
+[data-theme="light"] {
+  --hero-glass-bg: rgba(255, 252, 244, 0.5);
+  --hero-glass-border: rgba(32, 28, 21, 0.14);
+  --hero-glass-shine: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.animate-hero-float {
+  animation: hero-float 5s ease-in-out infinite;
+}
+.animate-hero-float-slow {
+  animation: hero-float 7s ease-in-out 1.2s infinite;
+}
