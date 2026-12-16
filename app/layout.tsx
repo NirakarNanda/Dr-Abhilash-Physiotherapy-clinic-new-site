@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n";
+import { FAQS } from "@/content/site";
 import "./globals.css";
 
 /* Self-hosted variable fonts — build works offline / behind proxies
@@ -68,6 +69,16 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+const FAQ_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 const LOCAL_BUSINESS_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Physiotherapy",
@@ -130,7 +141,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(LOCAL_BUSINESS_JSONLD),
+            __html: JSON.stringify([LOCAL_BUSINESS_JSONLD, FAQ_JSONLD]),
           }}
         />
         <script

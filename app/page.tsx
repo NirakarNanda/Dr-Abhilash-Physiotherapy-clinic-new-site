@@ -11,6 +11,7 @@ import { Reviews } from "@/components/Reviews";
 import { Videos } from "@/components/Videos";
 import { AppointmentCTA } from "@/components/AppointmentCTA";
 import { VisitUs } from "@/components/VisitUs";
+import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -29,6 +30,7 @@ export default function Home() {
       <Videos />
       <AppointmentCTA />
       <VisitUs />
+      <Faq />
       <Footer />
     </main>
   );

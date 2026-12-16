@@ -592,3 +592,36 @@ export const NAV_LINKS = [
   { label: "Visit", href: "#visit" },
   { label: "3D Anatomy", href: "/anatomy" },
 ] as const;
+
+
+/** Local-search FAQ — mirrored as FAQPage structured data in app/layout.tsx. */
+export const FAQS = [
+  {
+    q: "Which is the best physiotherapy clinic in Sonepur?",
+    a: "Bijayalakshmi Physiotherapy Clinic at Patabhadi, near the RTO office in Sonepur, is rated 5.0 from 132 Google reviews. Treatment is by Dr. Abhilash Nanda, BPT, MPT (Orthopedic), Reg-PT00369.",
+  },
+  {
+    q: "What are the clinic timings?",
+    a: "Monday to Saturday: morning 8:00 AM–12:00 PM and evening 4:00–8:00 PM. Sunday: morning only, 8:00 AM–12:00 PM.",
+  },
+  {
+    q: "How much does a physiotherapy session cost in Sonepur?",
+    a: "A clinic session is ₹300. A physiotherapy home visit in Sonepur is ₹1000 per session.",
+  },
+  {
+    q: "Do you provide physiotherapy at home in Sonepur?",
+    a: "Yes. Home visits are available across Sonepur for patients who cannot travel to the clinic — call or WhatsApp +91 80932 84536 to book.",
+  },
+  {
+    q: "What conditions do you treat?",
+    a: "Back and neck pain, slip disc and sciatica, frozen shoulder, knee pain and post-knee-replacement rehabilitation, sports injuries, stroke and neurological recovery, and children's physiotherapy.",
+  },
+  {
+    q: "How do I book an appointment?",
+    a: "Call or WhatsApp +91 80932 84536, or use the booking form on this page. You will get a confirmed date and serial number, so there is no waiting-room queue.",
+  },
+  {
+    q: "Where exactly is the clinic located?",
+    a: "Sonepur, Patabhadi, near the RTO office, Sonepur, Odisha 767017 — easy to reach from anywhere in Sonepur.",
+  },
+];
