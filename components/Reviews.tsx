@@ -33,6 +33,7 @@ const AUTOPLAY_MS = 1000;
 export function Reviews() {
   const swiperRef = useRef<SwiperType | null>(null);
   const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
   const total = REVIEWS.length;
 
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -43,6 +44,19 @@ export function Reviews() {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  useEffect(() => {
+    if (selected === null) {
+      swiperRef.current?.autoplay?.start();
+      return;
+    }
+    swiperRef.current?.autoplay?.stop();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   const go = (dir: 1 | -1) => {
     if (dir === 1) swiperRef.current?.slideNext();
@@ -117,7 +131,19 @@ export function Reviews() {
             {REVIEWS.map((review, i) => (
               <SwiperSlide key={review.name} className="!w-[320px] md:!w-[400px]">
                 {/* card = cream cover, dark text, thin 3D page edge on the left */}
-                <article className="relative flex min-h-[420px] flex-col overflow-hidden rounded-lg bg-[#f5efe3] text-[#1a1f1c] shadow-[0_24px_60px_rgba(0,0,0,0.55)] md:min-h-[440px]">
+                <article
+                  onClick={() => setSelected(i)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Read full review by ${review.name}`}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelected(i);
+                    }
+                  }}
+                  className="relative flex min-h-[420px] cursor-pointer flex-col overflow-hidden rounded-lg bg-[#f5efe3] text-[#1a1f1c] shadow-[0_24px_60px_rgba(0,0,0,0.55)] md:min-h-[440px]"
+                >
                   <span
                     className="absolute inset-y-0 left-0 z-10 w-[7px] bg-[#d8cfba]"
                     aria-hidden="true"
@@ -214,8 +240,8 @@ export function Reviews() {
 
         {/* bottom bar: hint left, Google link centre, counter right */}
         <div className="mt-8 flex items-center justify-between text-[11px] font-display font-semibold uppercase tracking-[0.25em] text-white/50">
-          <span className="hidden sm:block">Scroll or drag</span>
-          <span className="sm:hidden">Swipe or drag</span>
+          <span className="hidden sm:block">Drag · click a card to read</span>
+          <span className="sm:hidden">Swipe · tap a card to read</span>
           <a
             href={CLINIC.googleReviewsUrl}
             target="_blank"
@@ -229,6 +255,76 @@ export function Reviews() {
           </span>
         </div>
       </div>
+
+      {/* full-review card modal */}
+      {selected !== null && REVIEWS[selected] && (
+        <div
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setSelected(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Review by ${REVIEWS[selected].name}`}
+        >
+          <article
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#f5efe3] text-[#1a1f1c] shadow-[0_32px_80px_rgba(0,0,0,0.6)]"
+          >
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              aria-label="Close review"
+              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-lg text-white transition-colors hover:bg-black/80"
+            >
+              ×
+            </button>
+            <div className="relative h-56 w-full overflow-hidden sm:h-64">
+              <Image
+                src={REVIEW_PHOTOS[selected % REVIEW_PHOTOS.length]}
+                alt="Bijayalakshmi Physiotherapy Clinic"
+                fill
+                sizes="(max-width: 640px) 100vw, 512px"
+                className="object-cover"
+              />
+            </div>
+            <div className="p-7 md:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <p className="flex gap-1" aria-label={`Rated ${REVIEWS[selected].stars} out of 5 stars`}>
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <svg key={s} width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+                      className={s < REVIEWS[selected].stars ? "text-[#c9a227]" : "text-black/20"}>
+                      <path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95L12 2.6z" />
+                    </svg>
+                  ))}
+                </p>
+                <span className="flex items-center gap-2 text-[10px] font-display font-semibold uppercase tracking-[0.2em] text-black/50">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1a1f1c] text-[11px] font-bold text-white">G</span>
+                  Google review
+                </span>
+              </div>
+              <blockquote className="mt-5 font-editorial text-xl leading-relaxed md:text-2xl">
+                “{REVIEWS[selected].quote}”
+              </blockquote>
+              <footer className="mt-7 flex items-center gap-3 border-t border-black/10 pt-5">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1a1f1c] text-base font-bold text-[#f5efe3]">
+                  {REVIEWS[selected].name.charAt(0)}
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold">{REVIEWS[selected].name}</span>
+                  <span className="block text-xs text-black/50">{REVIEWS[selected].when} · via Google</span>
+                </span>
+                <a
+                  href={CLINIC.googleReviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-auto text-xs font-display font-bold uppercase tracking-label text-[#5c6e58] hover:underline"
+                >
+                  Read on Google →
+                </a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      )}
     </section>
   );
 }
