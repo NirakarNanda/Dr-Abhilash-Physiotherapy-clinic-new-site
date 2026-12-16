@@ -12,8 +12,6 @@ export const CLINIC = {
   doctor: "Dr. Abhilash Nanda",
   doctorSuffix: "BPT, MPT (Orthopedic)",
   doctorReg: "Reg-PT00369",
-  /** Hero portrait of Dr. Abhilash — his supplied photo with the black
-      background removed (face untouched), composited over heroBackground. */
   /** Single hero portrait cutout (background removed), both themes. */
   doctorImage: "/images/dr-abhilash-cutout-single.webp",
   /** Empty clinic-interior backdrop for the hero (plant, lamp, shelving). */
@@ -28,6 +26,7 @@ export const CLINIC = {
     "Personalized treatments for injury recovery, chronic pain management, and enhanced physical performance.",
   phoneDisplay: "+91 80932 84536",
   phoneHref: "tel:+918093284536",
+  whatsappHref: "https://wa.me/918093284536",
   addressLines: ["Sonepur, Patabhadi, near RTO office", "Sonepur, Odisha 767017"],
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=20.842011,83.899064",
   /* No-key Google Maps embed for the map shown next to the address. */
@@ -36,9 +35,8 @@ export const CLINIC = {
   googleReviewsUrl:
     "https://www.google.com/maps/place/Bijayalakshmi+physiotherapy+clinic(Dr+Abhilash+NandaPT)/@20.8418913,83.8991438,17z/data=!4m8!3m7!1s0x3a23f330557aa273:0x34182999ff11a86f!8m2!3d20.8418913!4d83.8991438!9m1!1b1!16s%2Fg%2F11rt_sgp1x?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
   hours: [
-    { days: "Monday – Saturday", time: "8:00 AM – 8:00 PM" },
-    { days: "Thursday", time: "8:00 AM – 8:30 PM" },
-    { days: "Sunday", time: "8:00 AM – 12:00 PM" },
+    { days: "Monday – Saturday", time: "Morning 8:00 AM – 12:00 PM · Evening 4:00 – 8:00 PM" },
+    { days: "Sunday", time: "Morning only · 8:00 AM – 12:00 PM" },
   ],
   rating: "5.0",
   reviewCount: 132,

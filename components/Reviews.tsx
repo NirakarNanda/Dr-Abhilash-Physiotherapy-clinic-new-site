@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCoverflow, Autoplay, Mousewheel, Keyboard } from "swiper/modules";
+import { EffectCoverflow, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
@@ -34,6 +34,15 @@ export function Reviews() {
   const swiperRef = useRef<SwiperType | null>(null);
   const [index, setIndex] = useState(0);
   const total = REVIEWS.length;
+
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const go = (dir: 1 | -1) => {
     if (dir === 1) swiperRef.current?.slideNext();
@@ -75,18 +84,22 @@ export function Reviews() {
         {/* 3D shelf */}
         <Reveal className="relative mt-14 md:mt-20">
           <Swiper
-            modules={[EffectCoverflow, Autoplay, Mousewheel, Keyboard]}
+            modules={[EffectCoverflow, Autoplay, Keyboard]}
             effect="coverflow"
             grabCursor
             centeredSlides
             slidesPerView="auto"
             loop={total > 2}
             speed={600}
-            autoplay={{
-              delay: AUTOPLAY_MS,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
+            autoplay={
+              reducedMotion
+                ? false
+                : {
+                    delay: AUTOPLAY_MS,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                  }
+            }
             coverflowEffect={{
               rotate: 48,
               stretch: 0,
@@ -94,7 +107,6 @@ export function Reviews() {
               modifier: 1,
               slideShadows: true,
             }}
-            mousewheel={{ forceToAxis: true }}
             keyboard={{ enabled: true }}
             onSwiper={(swiper) => {
               swiperRef.current = swiper;

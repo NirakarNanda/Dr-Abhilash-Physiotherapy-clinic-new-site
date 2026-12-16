@@ -29,7 +29,7 @@ function VideoCard({ video, index }: { video: VideoEntry; index: number }) {
             <video
               src={video.url}
               controls
-              preload="metadata"
+              preload="none"
               poster={video.thumbnail}
               className="absolute inset-0 h-full w-full bg-black object-contain"
             />

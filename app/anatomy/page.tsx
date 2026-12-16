@@ -12,7 +12,8 @@ export default function AnatomyPage() {
   return (
     <>
       <AnatomyNavbar />
-      <main>
+      <main id="top">
+        <h1 className="sr-only">Interactive 3D anatomy — Bijayalakshmi Physiotherapy Clinic</h1>
         <AnatomyExperience />
       </main>
     </>

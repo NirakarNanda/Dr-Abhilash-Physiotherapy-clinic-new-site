@@ -97,6 +97,22 @@ export function AnatomyLabels() {
         <p className="max-w-xs font-body text-[15px] leading-relaxed text-[var(--theme-muted)] transition-colors duration-300">
           {section.description}
         </p>
+        {section.whatGoesWrong && (
+          <div className="max-w-xs space-y-3">
+            <p className="font-body text-[13px] leading-relaxed text-[var(--theme-muted)]">
+              <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+                What goes wrong
+              </span>
+              {section.whatGoesWrong}
+            </p>
+            <p className="font-body text-[13px] leading-relaxed text-[var(--theme-muted)]">
+              <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+                How physiotherapy helps
+              </span>
+              {section.howPhysioHelps}
+            </p>
+          </div>
+        )}
         {section.keyStructures.length > 0 && (
           <ul
             aria-label={`Key structures: ${section.keyStructures.join(", ")}`}

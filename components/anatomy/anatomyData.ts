@@ -30,6 +30,10 @@ export interface AnatomySection {
    * Empty for intro/outro.
    */
   keyStructures: string[];
+  /** Common problems patients present with in this region. Empty for intro/outro. */
+  whatGoesWrong: string;
+  /** How physiotherapy treats those problems at the clinic. Empty for intro/outro. */
+  howPhysioHelps: string;
 }
 
 /**
@@ -61,6 +65,8 @@ export const anatomySections: AnatomySection[] = [
     separate: false,
     textSide: "left",
     keyStructures: [],
+    whatGoesWrong: "",
+    howPhysioHelps: "",
   },
   {
     id: "skull",
@@ -76,6 +82,10 @@ export const anatomySections: AnatomySection[] = [
     separate: false,
     textSide: "left",
     keyStructures: ["Cranium", "Mandible", "Hyoid bone"],
+    whatGoesWrong:
+      "Headaches, jaw (TMJ) pain, dizziness and neck-related head pain often start here — stiff upper-neck joints and tight muscles refer pain into the head.",
+    howPhysioHelps:
+      "Gentle joint mobilisation, soft-tissue release, posture and jaw exercises, and headache-management training.",
   },
   {
     id: "spine",
@@ -91,6 +101,10 @@ export const anatomySections: AnatomySection[] = [
     separate: true,
     textSide: "right",
     keyStructures: ["Cervical ×7", "Thoracic ×12", "Lumbar ×5", "Sacrum"],
+    whatGoesWrong:
+      "Slip disc, sciatica, spondylosis, muscle spasm and poor posture are the commonest causes of neck and back pain we treat.",
+    howPhysioHelps:
+      "Spinal mobilisation, traction where suitable, IFT/TENS for pain, core strengthening and posture correction — so the pain stays away.",
   },
   {
     id: "ribCage",
@@ -106,6 +120,10 @@ export const anatomySections: AnatomySection[] = [
     separate: true,
     textSide: "left",
     keyStructures: ["12 rib pairs", "Sternum", "Xiphoid process"],
+    whatGoesWrong:
+      "Stiff ribs and weak breathing muscles after chest illness, surgery or long bed rest make breathing shallow and tiring.",
+    howPhysioHelps:
+      "Breathing exercises, chest-expansion and airway-clearance techniques, and graded activity to rebuild stamina.",
   },
   {
     id: "shoulder",
@@ -121,6 +139,10 @@ export const anatomySections: AnatomySection[] = [
     separate: true,
     textSide: "right",
     keyStructures: ["Clavicle", "Scapula"],
+    whatGoesWrong:
+      "Frozen shoulder, rotator-cuff pain, impingement and post-fracture stiffness can make lifting the arm painful or impossible.",
+    howPhysioHelps:
+      "Joint mobilisation, ultrasound and laser therapy, rotator-cuff strengthening and progressive range-of-motion exercises.",
   },
   {
     id: "arm",
@@ -136,6 +158,10 @@ export const anatomySections: AnatomySection[] = [
     separate: true,
     textSide: "left",
     keyStructures: ["Humerus", "Radius", "Ulna"],
+    whatGoesWrong:
+      "Tennis elbow, golfer's elbow, fractures and nerve pain limit grip, lifting and daily work.",
+    howPhysioHelps:
+      "Manual therapy, electrotherapy, eccentric strengthening and graded loading to restore strength safely.",
   },
   {
     id: "hand",
@@ -151,6 +177,10 @@ export const anatomySections: AnatomySection[] = [
     separate: true,
     textSide: "right",
     keyStructures: ["Carpals", "Metacarpals", "Phalanges"],
+    whatGoesWrong:
+      "Carpal tunnel, trigger finger, arthritis and stiffness after fracture or surgery affect grip and fine work.",
+    howPhysioHelps:
+      "Splinting guidance, tendon-gliding and grip exercises, wax/ultrasound therapy and fine-motor retraining.",
   },
   {
     id: "pelvis",
@@ -166,6 +196,10 @@ export const anatomySections: AnatomySection[] = [
     separate: false,
     textSide: "left",
     keyStructures: ["Hip bones", "Sacrum"],
+    whatGoesWrong:
+      "SI-joint pain, pelvic instability and weak core muscles cause deep lower-back and hip pain, often after pregnancy or long sitting.",
+    howPhysioHelps:
+      "Core and pelvic-floor training, SI-joint mobilisation, muscle-energy techniques and movement retraining.",
   },
   {
     id: "hip",
@@ -181,6 +215,10 @@ export const anatomySections: AnatomySection[] = [
     separate: true,
     textSide: "right",
     keyStructures: ["Femur", "Hip joint"],
+    whatGoesWrong:
+      "Hip arthritis, bursitis, groin strain and stiffness after hip replacement make walking and stairs difficult.",
+    howPhysioHelps:
+      "Gait training, hip strengthening, mobilisation and balance work to walk further with less pain.",
   },
   {
     id: "knee",
@@ -195,6 +233,10 @@ export const anatomySections: AnatomySection[] = [
     separate: true,
     textSide: "left",
     keyStructures: ["Patella", "Tibia", "Fibula"],
+    whatGoesWrong:
+      "Ligament and meniscus injuries, osteoarthritis and stiffness after knee replacement are among our most-treated conditions.",
+    howPhysioHelps:
+      "Quadriceps strengthening, joint mobilisation, IFT/ultrasound, balance training and step-by-step return to walking and sport.",
   },
   {
     id: "ankle",
@@ -210,6 +252,10 @@ export const anatomySections: AnatomySection[] = [
     separate: false,
     textSide: "right",
     keyStructures: ["Talus", "Ankle joint"],
+    whatGoesWrong:
+      "Ankle sprains, Achilles pain and stiffness after fracture leave the joint weak and prone to giving way.",
+    howPhysioHelps:
+      "Proprioception and balance training, calf strengthening, taping guidance and graded return to running.",
   },
   {
     id: "foot",
@@ -224,6 +270,10 @@ export const anatomySections: AnatomySection[] = [
     separate: false,
     textSide: "left",
     keyStructures: ["Tarsals", "Metatarsals", "Phalanges"],
+    whatGoesWrong:
+      "Plantar fasciitis, heel pain, flat feet and diabetic foot stiffness make the first steps of the day painful.",
+    howPhysioHelps:
+      "Stretching and strengthening of foot muscles, ultrasound/laser therapy, footwear advice and gait correction.",
   },
   {
     id: "outro",
@@ -241,6 +291,8 @@ export const anatomySections: AnatomySection[] = [
     separate: false,
     textSide: "left",
     keyStructures: [],
+    whatGoesWrong: "",
+    howPhysioHelps: "",
   },
 ];
 

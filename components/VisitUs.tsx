@@ -39,10 +39,21 @@ export function VisitUs() {
                   <path d="M7 17L17 7M8 7h9v9" />
                 </svg>
               </a>
-              <p className="mt-auto pt-10 text-sm leading-relaxed text-ivory-muted">
+              <p className="mt-8 text-sm leading-relaxed text-ivory-muted">
                 Easy to reach from anywhere in Sonepur — look for us near the
                 RTO office at Patabhadi.
               </p>
+              {/* small live map, inside the address card only */}
+              <div className="mt-auto overflow-hidden rounded-xl border border-line/10 [margin-top:2rem]">
+                <iframe
+                  src={CLINIC.mapsEmbedUrl}
+                  title="Map — Bijayalakshmi Physiotherapy Clinic, Patabhadi, Sonepur"
+                  className="block h-[220px] w-full"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -72,20 +83,6 @@ export function VisitUs() {
             </div>
           </Reveal>
         </div>
-
-        {/* live map, right under the address + hours */}
-        <Reveal delay={0.15}>
-          <div className="mt-5 overflow-hidden rounded-2xl border border-line/10 bg-coal-card">
-            <iframe
-              src={CLINIC.mapsEmbedUrl}
-              title="Map — Bijayalakshmi Physiotherapy Clinic, Patabhadi, Sonepur"
-              className="h-[380px] w-full"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
-        </Reveal>
       </div>
     </section>
   );

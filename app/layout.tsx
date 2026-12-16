@@ -29,10 +29,87 @@ const editorial = localFont({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://bijayalakshmiphysiotherapy.in";
+
 export const metadata: Metadata = {
-  title: "Bijayalakshmi Physiotherapy Clinic (Healing Here) | Dr. Abhilash Nanda, BPT, MPT (Orthopedic), Sonepur",
+  metadataBase: new URL(SITE_URL),
+  title:
+    "Bijayalakshmi Physiotherapy Clinic, Sonepur | Dr. Abhilash Nanda",
   description:
-    "Bijayalakshmi Physiotherapy Clinic (Healing Here) — personalized physiotherapy in Sonepur, Odisha by Dr. Abhilash Nanda, BPT, MPT (Orthopedic). Injury recovery, chronic pain management, sports rehabilitation and more.",
+    "Physiotherapy in Sonepur, Odisha by Dr. Abhilash Nanda, BPT, MPT (Orthopedic). Injury recovery, chronic pain, sports rehabilitation. Rated 5.0 from 132 Google reviews.",
+  keywords: [
+    "physiotherapy Sonepur",
+    "physiotherapist Sonepur Odisha",
+    "Bijayalakshmi Physiotherapy Clinic",
+    "Dr Abhilash Nanda",
+    "back pain treatment Sonepur",
+    "frozen shoulder treatment",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_URL,
+    siteName: "Bijayalakshmi Physiotherapy Clinic",
+    title: "Bijayalakshmi Physiotherapy Clinic, Sonepur",
+    description:
+      "Healing Here — physiotherapy by Dr. Abhilash Nanda, BPT, MPT (Orthopedic). Rated 5.0 from 132 Google reviews.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bijayalakshmi Physiotherapy Clinic, Sonepur",
+    description:
+      "Physiotherapy by Dr. Abhilash Nanda, BPT, MPT (Orthopedic), Sonepur, Odisha.",
+    images: ["/og-image.jpg"],
+  },
+  robots: { index: true, follow: true },
+};
+
+const LOCAL_BUSINESS_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Physiotherapy",
+  name: "Bijayalakshmi Physiotherapy Clinic",
+  alternateName: "Healing Here",
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.jpg`,
+  telephone: "+91-80932-84536",
+  priceRange: "₹₹",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Sonepur, Patabhadi, near RTO office",
+    addressLocality: "Sonepur",
+    addressRegion: "Odisha",
+    postalCode: "767017",
+    addressCountry: "IN",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 20.8418913, longitude: 83.8991438 },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "08:00",
+      closes: "12:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "16:00",
+      closes: "20:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Sunday",
+      opens: "08:00",
+      closes: "12:00",
+    },
+  ],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: "132",
+  },
 };
 
 export default function RootLayout({
@@ -49,6 +126,12 @@ export default function RootLayout({
         {/* Pre-paint theme: dark is the default on every first visit.
             The stored choice ('hh-theme') drives both the clinic pages
             and /anatomy through one shared ThemeProvider. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(LOCAL_BUSINESS_JSONLD),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('hh-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`,

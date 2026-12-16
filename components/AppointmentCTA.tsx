@@ -43,6 +43,16 @@ export function AppointmentCTA() {
               {CLINIC.phoneDisplay}
             </a>
             <a
+              href={`https://wa.me/918093284536?text=${encodeURIComponent(
+                "Hello Bijayalakshmi Physiotherapy Clinic, I would like to book an appointment."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-full bg-[#25D366] px-8 py-4 text-sm font-display font-bold uppercase tracking-label text-[#0b2e1a] transition-colors hover:bg-[#1eb856]"
+            >
+              WhatsApp us
+            </a>
+            <a
               href="#visit"
               className="rounded-full border border-line/20 px-8 py-4 text-sm font-display font-bold uppercase tracking-label text-ivory transition-colors hover:border-accent hover:text-accent"
             >
@@ -52,7 +62,7 @@ export function AppointmentCTA() {
         </Reveal>
         <Reveal delay={0.32}>
           <p className="mt-8 text-xs uppercase tracking-label text-ivory-faint">
-            Mon – Sat · 8:00 AM – 8:00 PM &nbsp;·&nbsp; Sun · 8:00 AM – 12:00 PM
+            {CLINIC.hours.map((h) => `${h.days} · ${h.time}`).join("  ·  ")}
           </p>
         </Reveal>
       </div>

@@ -55,9 +55,9 @@ export function AnatomyNavbar() {
     >
       <nav className="mx-auto flex h-16 max-w-content items-center justify-between px-6 md:px-16">
         <a
-          href="#top"
+          href="/"
           aria-label="Bijayalakshmi Physiotherapy Clinic — 3D anatomy"
-          className="flex items-center gap-3"
+          className="flex shrink-0 items-center gap-2 md:gap-3"
         >
           <span className="relative block h-8 w-8 overflow-hidden rounded-full">
             <Image
@@ -69,7 +69,7 @@ export function AnatomyNavbar() {
             />
           </span>
           <span
-            className={`font-display text-sm font-semibold tracking-wide transition-colors duration-300 ${
+            className={`font-display text-[11px] font-semibold tracking-wide sm:text-sm transition-colors duration-300 ${
               darkChrome ? "text-[#F4F1EA]" : "text-ink"
             }`}
           >
@@ -94,7 +94,7 @@ export function AnatomyNavbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 md:gap-3">
           <button
             type="button"
             onClick={toggleTheme}
@@ -110,13 +110,13 @@ export function AnatomyNavbar() {
           </button>
           <a
             href="/#appointment"
-            className={`rounded-full border px-4 py-2 text-xs font-body uppercase tracking-label transition-colors duration-300 ${
+            className={`whitespace-nowrap rounded-full border px-3 py-2 text-[10px] sm:px-4 sm:text-xs font-body uppercase tracking-label transition-colors duration-300 ${
               darkChrome
                 ? "border-white/20 text-[#F4F1EA] hover:border-white/50"
                 : "border-ink/15 text-ink hover:border-ink/40"
             }`}
           >
-            Book a consultation
+            Book consultation
           </a>
         </div>
       </nav>

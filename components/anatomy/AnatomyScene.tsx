@@ -41,7 +41,7 @@ export function AnatomyScene() {
   const groupsRef = useRef<AnatomyGroups | null>(null);
   // Canvas background follows the theme: near-black in dark, light beige
   // in light. r3f re-applies <color> when its args change.
-  const canvasBg = theme === "dark" ? "#0A0B0D" : "#F1ECE1";
+  const canvasBg = theme === "dark" ? "#0A0B0D" : "#B79B6B";
   // null = "haven't checked yet" (first client paint), avoids a hydration
   // mismatch between server render and the client's real WebGL check.
   const [webglOk, setWebglOk] = useState<boolean | null>(null);
@@ -73,7 +73,7 @@ export function AnatomyScene() {
     // sr-only summary below, so it is hidden from the accessibility tree.
     <div aria-hidden="true" className="h-full w-full">
     <Canvas
-      dpr={[1, Math.min(2, typeof window !== "undefined" ? window.devicePixelRatio : 1.5)]}
+      dpr={[1, Math.min(1.5, typeof window !== "undefined" ? window.devicePixelRatio : 1.5)]}
       camera={{ fov: 32, near: 0.1, far: 50, position: [0, 1.05, 4.4] }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       shadows
