@@ -160,8 +160,8 @@ export function HeroDoctor() {
         <Image
           src={CLINIC.doctorImage}
           alt={`${CLINIC.doctor}, ${CLINIC.doctorSuffix} — ${CLINIC.brand}`}
-          width={983}
-          height={1126}
+          width={981}
+          height={1125}
           priority
           sizes="(max-width: 1024px) 94vw, 640px"
           className="h-auto w-full drop-shadow-[0_18px_36px_rgba(0,0,0,0.35)]"

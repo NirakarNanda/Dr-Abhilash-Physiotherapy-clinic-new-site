@@ -61,7 +61,7 @@ export function VisitUs() {
               <p className="text-[11px] font-display font-semibold uppercase tracking-label text-accent">
                 Clinic hours
               </p>
-              <ul className="mt-6 flex-1 divide-y divide-line/10">
+              <ul className="mt-6 divide-y divide-line/10">
                 {CLINIC.hours.map((h) => (
                   <li key={h.days} className="flex items-baseline justify-between gap-4 py-4">
                     <span className="font-editorial text-lg text-ivory">{h.days}</span>
@@ -69,6 +69,45 @@ export function VisitUs() {
                   </li>
                 ))}
               </ul>
+
+              {/* session blocks fill the card and make the split hours scannable */}
+              <div className="mt-8 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-line/10 bg-coal-soft/60 p-5">
+                  <p className="text-[10px] font-display font-semibold uppercase tracking-label text-accent">
+                    Morning session
+                  </p>
+                  <p className="mt-2 font-editorial text-2xl text-ivory">8 AM – 12 PM</p>
+                  <p className="mt-1 text-xs text-ivory-muted">Monday to Sunday</p>
+                </div>
+                <div className="rounded-xl border border-line/10 bg-coal-soft/60 p-5">
+                  <p className="text-[10px] font-display font-semibold uppercase tracking-label text-accent">
+                    Evening session
+                  </p>
+                  <p className="mt-2 font-editorial text-2xl text-ivory">4 – 8 PM</p>
+                  <p className="mt-1 text-xs text-ivory-muted">Monday to Saturday</p>
+                </div>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-line/10 p-5">
+                  <p className="text-[10px] font-display font-semibold uppercase tracking-label text-ivory-faint">
+                    Clinic session
+                  </p>
+                  <p className="mt-2 font-editorial text-2xl text-ivory">₹300</p>
+                </div>
+                <div className="rounded-xl border border-line/10 p-5">
+                  <p className="text-[10px] font-display font-semibold uppercase tracking-label text-ivory-faint">
+                    Home visit
+                  </p>
+                  <p className="mt-2 font-editorial text-2xl text-ivory">₹1000</p>
+                </div>
+              </div>
+
+              <p className="mt-6 text-sm leading-relaxed text-ivory-muted">
+                Walk-ins are welcome, but calling ahead gets you a date &amp;
+                serial — no waiting-room queue. Sunday evenings the clinic
+                stays closed.
+              </p>
               <a
                 href={CLINIC.phoneHref}
                 className="mt-8 inline-flex w-fit items-center gap-3 text-sm font-display font-semibold uppercase tracking-label text-ivory transition-colors hover:text-accent"
@@ -79,6 +118,16 @@ export function VisitUs() {
                   </svg>
                 </span>
                 {CLINIC.phoneDisplay}
+              </a>
+              <a
+                href={`${CLINIC.whatsappHref}?text=${encodeURIComponent(
+                  "Hello Bijayalakshmi Physiotherapy Clinic, I would like to book an appointment."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-4 inline-flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-display font-bold uppercase tracking-label text-[#0b2e1a] transition-colors hover:bg-[#1eb856]"
+              >
+                Book on WhatsApp
               </a>
             </div>
           </Reveal>
