@@ -2,8 +2,10 @@
 
 import { Reveal, SectionHeading } from "@/components/ui/Reveal";
 import { CLINIC } from "@/content/site";
+import { useLanguage } from "@/lib/i18n";
 
 export function VisitUs() {
+  const { t } = useLanguage();
   return (
     <section id="visit" className="scroll-mt-20 border-t border-line/10 bg-coal-soft/40">
       <div className="mx-auto max-w-content px-6 py-16 md:px-16 md:py-24">
@@ -19,7 +21,7 @@ export function VisitUs() {
           <Reveal>
             <div className="flex h-full flex-col rounded-2xl border border-line/10 bg-coal-card p-8 md:p-12">
               <p className="text-[11px] font-display font-semibold uppercase tracking-label text-accent">
-                Address
+                {t("address")}
               </p>
               <address className="mt-4 font-editorial text-2xl not-italic leading-snug text-ivory md:text-3xl">
                 {CLINIC.legalName}
@@ -34,14 +36,13 @@ export function VisitUs() {
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex w-fit items-center gap-3 rounded-full border border-accent/40 px-7 py-3 text-xs font-display font-bold uppercase tracking-label text-accent transition-colors hover:bg-accent hover:text-coal"
               >
-                Get directions
+                {t("getDirections")}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M7 17L17 7M8 7h9v9" />
                 </svg>
               </a>
               <p className="mt-8 text-sm leading-relaxed text-ivory-muted">
-                Easy to reach from anywhere in Sonepur — look for us near the
-                RTO office at Patabhadi.
+{t("easyReach")}
               </p>
               {/* small live map, inside the address card only */}
               <div className="mt-auto overflow-hidden rounded-xl border border-line/10 [margin-top:2rem]">
@@ -59,7 +60,7 @@ export function VisitUs() {
           <Reveal delay={0.1}>
             <div className="flex h-full flex-col rounded-2xl border border-line/10 bg-coal-card p-8 md:p-12">
               <p className="text-[11px] font-display font-semibold uppercase tracking-label text-accent">
-                Clinic hours
+                {t("clinicHours")}
               </p>
               <ul className="mt-6 divide-y divide-line/10">
                 {CLINIC.hours.map((h) => (
@@ -74,39 +75,37 @@ export function VisitUs() {
               <div className="mt-8 grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-line/10 bg-coal-soft/60 p-5">
                   <p className="text-[10px] font-display font-semibold uppercase tracking-label text-accent">
-                    Morning session
+                    {t("morningSession")}
                   </p>
                   <p className="mt-2 font-editorial text-2xl text-ivory">8 AM – 12 PM</p>
-                  <p className="mt-1 text-xs text-ivory-muted">Monday to Sunday</p>
+                  <p className="mt-1 text-xs text-ivory-muted">{t("monToSun")}</p>
                 </div>
                 <div className="rounded-xl border border-line/10 bg-coal-soft/60 p-5">
                   <p className="text-[10px] font-display font-semibold uppercase tracking-label text-accent">
-                    Evening session
+                    {t("eveningSession")}
                   </p>
                   <p className="mt-2 font-editorial text-2xl text-ivory">4 – 8 PM</p>
-                  <p className="mt-1 text-xs text-ivory-muted">Monday to Saturday</p>
+                  <p className="mt-1 text-xs text-ivory-muted">{t("monToSat")}</p>
                 </div>
               </div>
 
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-line/10 p-5">
                   <p className="text-[10px] font-display font-semibold uppercase tracking-label text-ivory-faint">
-                    Clinic session
+                    {t("clinicSession")}
                   </p>
                   <p className="mt-2 font-editorial text-2xl text-ivory">₹300</p>
                 </div>
                 <div className="rounded-xl border border-line/10 p-5">
                   <p className="text-[10px] font-display font-semibold uppercase tracking-label text-ivory-faint">
-                    Home visit
+                    {t("homeVisit")}
                   </p>
                   <p className="mt-2 font-editorial text-2xl text-ivory">₹1000</p>
                 </div>
               </div>
 
               <p className="mt-6 text-sm leading-relaxed text-ivory-muted">
-                Walk-ins are welcome, but calling ahead gets you a date &amp;
-                serial — no waiting-room queue. Sunday evenings the clinic
-                stays closed.
+{t("walkIn")}
               </p>
               <a
                 href={CLINIC.phoneHref}
@@ -127,7 +126,7 @@ export function VisitUs() {
                 rel="noopener noreferrer"
                 className="ml-4 inline-flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-display font-bold uppercase tracking-label text-[#0b2e1a] transition-colors hover:bg-[#1eb856]"
               >
-                Book on WhatsApp
+                {t("bookWhatsApp")}
               </a>
             </div>
           </Reveal>

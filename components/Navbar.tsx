@@ -4,6 +4,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { NAV_LINKS } from "@/content/site";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { useLanguage, LanguageToggle, type StringKey } from "@/lib/i18n";
+
+const NAV_KEYS: Record<string, StringKey> = {
+  Services: "navServices", Treatments: "navTreatments", About: "navAbout",
+  Resilience: "navResilience", Reviews: "navReviews", "Our Videos": "navVideos",
+  Visit: "navVisit", "3D Anatomy": "navAnatomy",
+};
 
 function SunIcon() {
   return (
@@ -26,6 +33,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   /* Over the dark hero (before scrolling, dark theme) the nav stays
      light; in light theme the hero backdrop is light too, so the theme
      tokens already read correctly there and once scrolled. */
@@ -81,13 +89,14 @@ export function Navbar() {
                       : "text-ivory-muted hover:text-ivory"
                 }`}
               >
-                {link.label}
+                {t(NAV_KEYS[link.label] ?? "navServices")}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <LanguageToggle />
           <button
             type="button"
             onClick={toggleTheme}
@@ -109,7 +118,7 @@ export function Navbar() {
               <rect x="3" y="5" width="18" height="16" rx="2" />
               <path d="M3 10h18M8 3v4M16 3v4" />
             </svg>
-            Book appointment
+            {t("bookAppointment")}
           </a>
           <button
             type="button"
@@ -139,7 +148,7 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className="block py-3.5 text-xs font-display font-medium uppercase tracking-label text-ivory-muted"
                 >
-                  {link.label}
+                  {t(NAV_KEYS[link.label] ?? "navServices")}
                 </a>
               </li>
             ))}
@@ -149,7 +158,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block flex-1 rounded-full bg-ivory px-5 py-3 text-center text-[11px] font-display font-bold uppercase tracking-label text-coal"
               >
-                Book appointment
+                {t("bookAppointment")}
               </a>
               <button
                 type="button"

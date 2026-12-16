@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 /* Self-hosted variable fonts — build works offline / behind proxies
@@ -139,7 +140,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-coal font-body text-ivory antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider><LanguageProvider>{children}</LanguageProvider></ThemeProvider>
       </body>
     </html>
   );

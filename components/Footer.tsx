@@ -1,7 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import { CLINIC, NAV_LINKS } from "@/content/site";
+import { useLanguage, type StringKey } from "@/lib/i18n";
+
+const NAV_KEYS: Record<string, StringKey> = {
+  Services: "navServices", Treatments: "navTreatments", About: "navAbout",
+  Resilience: "navResilience", Reviews: "navReviews", "Our Videos": "navVideos",
+  Visit: "navVisit", "3D Anatomy": "navAnatomy",
+};
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
 <footer className="border-t border-line/10 bg-coal">
       <div className="mx-auto max-w-content px-6 py-16 md:px-16 md:py-20">
@@ -27,7 +37,7 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory-faint">
-              {CLINIC.tagline}
+              {t("tagline")}
             </p>
             <p className="mt-4 text-sm text-ivory-muted">
               {CLINIC.doctor} {CLINIC.doctorSuffix}
@@ -40,18 +50,18 @@ export function Footer() {
             </p>
             <ul className="mt-5 space-y-3">
               {NAV_LINKS.filter((l) => l.href.startsWith("#")).map((l) => (
-                <li key={l.label}>
+                <li key={t(NAV_KEYS[l.label] ?? "navServices")}>
                   <a
                     href={l.href}
                     className="text-sm text-ivory-muted transition-colors hover:text-ivory"
                   >
-                    {l.label}
+                    {t(NAV_KEYS[l.label] ?? "navServices")}
                   </a>
                 </li>
               ))}
               <li>
                 <a href="/anatomy" className="text-sm text-accent transition-colors hover:text-ivory">
-                  3D Anatomy
+                  {t("navAnatomy")}
                 </a>
               </li>
             </ul>
@@ -78,7 +88,8 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-line/10 pt-8 text-[11px] leading-relaxed text-ivory-faint/70 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {CLINIC.legalName}. All rights reserved.
+            © {new Date().getFullYear()} {CLINIC.legalName}. {t("rights")}
+            <span className="mt-1 block">{t("license")}</span>
           </p>
           <p className="max-w-xl">
             3D skeleton: CT Derived Human Skeleton by Terrie Simmons-Ehrhardt,

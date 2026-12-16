@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { CLINIC } from "@/content/site";
+import { useLanguage } from "@/lib/i18n";
 
 /**
  * Landing hero — full-bleed clinic setting, doctor seated on the right.
@@ -15,9 +16,10 @@ import { CLINIC } from "@/content/site";
  * content/site.ts. The backdrop mood follows the theme — dark clinic
  * in dark theme, bright beige clinic in light theme — via the
  * --hero-* variables in globals.css.
- * The 3D skeleton still lives at /anatomy ("Explore 3D anatomy" below).
+ * The 3D skeleton still lives at /anatomy ("{t("exploreAnatomy")}" below).
  */
 export function HeroDoctor() {
+  const { t } = useLanguage();
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   return (
     <section id="top" className="relative overflow-hidden bg-[var(--hero-bg)]">
@@ -90,14 +92,14 @@ export function HeroDoctor() {
             </span>
           </h1>
           <p className="mt-7 max-w-md text-base leading-relaxed text-[var(--hero-muted)] md:text-lg">
-            {CLINIC.tagline}
+            {t("tagline")}
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#appointment"
               className="inline-flex items-center gap-2.5 rounded-full bg-[var(--hero-btn-bg)] px-7 py-3.5 text-xs font-display font-bold uppercase tracking-label text-[var(--hero-btn-ink)] transition-colors hover:bg-[var(--hero-btn-hover)]"
             >
-              Book an appointment
+              {t("bookAppointment")}
               <svg
                 width="14"
                 height="14"
@@ -116,7 +118,7 @@ export function HeroDoctor() {
               href="/anatomy"
               className="inline-flex items-center gap-2.5 rounded-full border border-[var(--hero-line)] bg-[var(--hero-chip)] px-7 py-3.5 text-xs font-display font-bold uppercase tracking-label text-[var(--hero-ink)] backdrop-blur-sm transition-colors hover:border-[var(--hero-accent)] hover:text-[var(--hero-accent)]"
             >
-              Explore 3D anatomy
+              {t("exploreAnatomy")}
               <svg
                 width="14"
                 height="14"
@@ -133,14 +135,14 @@ export function HeroDoctor() {
               </svg>
             </a>
           </div>
-          {/* compact Google reviews strip — mobile/tablet only;
+          {/* compact {t("googleReviews")} strip — mobile/tablet only;
               desktop gets the full glass card on the desk */}
           <a
             href={CLINIC.googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 flex w-fit items-center gap-3 rounded-full border border-[var(--hero-glass-border)] bg-[var(--hero-glass-bg)] py-2 pl-3 pr-4 backdrop-blur-xl lg:hidden"
-            aria-label={`${CLINIC.rating} from ${CLINIC.reviewCount} Google reviews — read them on Google`}
+            aria-label={`${CLINIC.rating} from ${CLINIC.reviewCount} {t("googleReviews")} — read them on Google`}
           >
             <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
               <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/>
@@ -150,7 +152,7 @@ export function HeroDoctor() {
             </svg>
             <span className="text-sm font-display font-bold text-[var(--hero-ink)]">{CLINIC.rating}</span>
             <span className="text-xs tracking-[0.15em] text-amber-400" aria-hidden="true">★★★★★</span>
-            <span className="text-xs text-[var(--hero-muted)]">{CLINIC.reviewCount} Google reviews</span>
+            <span className="text-xs text-[var(--hero-muted)]">{CLINIC.reviewCount} {t("googleReviews")}</span>
             <span className="text-xs font-display font-bold text-[var(--hero-accent)]">Read →</span>
           </a>
         </div>
@@ -213,7 +215,7 @@ export function HeroDoctor() {
             aria-hidden="true"
           />
           <p className="relative text-[10px] font-display font-bold uppercase tracking-label text-[var(--hero-accent)]">
-            Your physiotherapist
+            {t("yourPhysio")}
           </p>
           <p className="relative mt-2 text-base font-display font-bold uppercase tracking-wide text-[var(--hero-ink)]">
             {CLINIC.doctor} · {CLINIC.doctorSuffix}
@@ -226,13 +228,13 @@ export function HeroDoctor() {
         </div>
       </div>
 
-      {/* glass Google reviews card on the desk front, right side */}
+      {/* glass {t("googleReviews")} card on the desk front, right side */}
       <a
         href={CLINIC.googleReviewsUrl}
         target="_blank"
         rel="noreferrer"
         className="animate-hero-float-slow group absolute bottom-[2%] right-[3.5%] z-[8] hidden w-[295px] lg:block"
-        aria-label={`${CLINIC.rating} from ${CLINIC.reviewCount} Google reviews — read them on Google`}
+        aria-label={`${CLINIC.rating} from ${CLINIC.reviewCount} {t("googleReviews")} — read them on Google`}
       >
         <div className="relative overflow-hidden rounded-3xl border border-[var(--hero-glass-border)] bg-[var(--hero-glass-bg)] p-5 shadow-[0_30px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-transform duration-300 group-hover:-translate-y-1.5">
           <div
@@ -251,7 +253,7 @@ export function HeroDoctor() {
                 <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/>
                 <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9Z"/>
               </svg>
-              Google reviews
+              {t("googleReviews")}
             </span>
             <span className="text-[11px] font-display font-bold text-[var(--hero-accent)] transition-transform duration-300 group-hover:translate-x-0.5">
               Read →
@@ -266,7 +268,7 @@ export function HeroDoctor() {
                 ★★★★★
               </span>
               <span className="mt-1 block text-xs text-[var(--hero-muted)]">
-                {CLINIC.reviewCount} patient reviews
+                {CLINIC.reviewCount} {t("patientReviews")}
               </span>
             </span>
           </div>
