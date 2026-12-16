@@ -36,6 +36,7 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: "gQTmkQkP5t1LLsu4NfWH3kBR2HGGkJ6Nels9GvrZO1Y" },
   title:
     "Bijayalakshmi Physiotherapy Clinic, Sonepur | Dr. Abhilash Nanda",
   description:
