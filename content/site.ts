@@ -159,12 +159,32 @@ export const FEATURES: Feature[] = [
    them as cover art for the review cards (round-robin), the way the
    Behance reference uses book covers on its shelf. */
 export const REVIEW_PHOTOS: string[] = [
-  "/images/reviews/review1.jpeg",
-  "/images/reviews/review2.jpeg",
-  "/images/reviews/review3.jpg",
-  "/images/reviews/review4.jpeg",
-  "/images/reviews/review5.jpeg",
-  "/images/reviews/review6.jpeg",
+  "/images/reviews/clinic/clinic-01.webp",
+  "/images/reviews/clinic/clinic-02.webp",
+  "/images/reviews/clinic/clinic-03.webp",
+  "/images/reviews/clinic/clinic-04.webp",
+  "/images/reviews/clinic/clinic-05.webp",
+  "/images/reviews/illustrated/physio-shoulder.webp",
+  "/images/reviews/clinic/clinic-06.webp",
+  "/images/reviews/clinic/clinic-07.webp",
+  "/images/reviews/clinic/clinic-08.webp",
+  "/images/reviews/clinic/clinic-09.webp",
+  "/images/reviews/clinic/clinic-10.webp",
+  "/images/reviews/illustrated/physio-knee.webp",
+  "/images/reviews/clinic/clinic-11.webp",
+  "/images/reviews/clinic/clinic-12.webp",
+  "/images/reviews/clinic/clinic-13.webp",
+  "/images/reviews/clinic/clinic-14.webp",
+  "/images/reviews/clinic/clinic-15.webp",
+  "/images/reviews/illustrated/physio-back.webp",
+  "/images/reviews/clinic/clinic-16.webp",
+  "/images/reviews/clinic/clinic-17.webp",
+  "/images/reviews/clinic/clinic-18.webp",
+  "/images/reviews/clinic/clinic-19.webp",
+  "/images/reviews/clinic/clinic-20.webp",
+  "/images/reviews/illustrated/physio-gait.webp",
+  "/images/reviews/clinic/clinic-21.webp",
+  "/images/reviews/clinic/clinic-22.webp",
 ];
 
 /* Google reviews — verbatim patient reviews from the clinic's Google
