@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   verification: { google: "gQTmkQkP5t1LLsu4NfWH3kBR2HGGkJ6Nels9GvrZO1Y" },
   title:
-    "Bijayalakshmi Physiotherapy Clinic, Sonepur | Dr. Abhilash Nanda",
+    "Physiotherapy in Sonepur | Bijayalakshmi Clinic — Dr. Abhilash Nanda",
   description:
-    "Physiotherapy in Sonepur, Odisha by Dr. Abhilash Nanda, BPT, MPT (Orthopedic). Injury recovery, chronic pain, sports rehabilitation. Rated 5.0 from 132 Google reviews.",
+    "Best physiotherapy in Sonepur, Odisha — Dr. Abhilash Nanda, BPT, MPT (Orthopedic). Back pain, knee, frozen shoulder, stroke rehab. Session ₹300, home visit ₹1000. Rated 5.0 from 132 Google reviews. Call +91 80932 84536.",
   keywords: [
     "physiotherapy Sonepur",
     "physiotherapist Sonepur Odisha",
@@ -117,6 +117,19 @@ const LOCAL_BUSINESS_JSONLD = {
       opens: "08:00",
       closes: "12:00",
     },
+  ],
+  medicalSpecialty: "Physiotherapy",
+  areaServed: { "@type": "City", name: "Sonepur, Odisha" },
+  hasMap:
+    "https://www.google.com/maps/place/Bijayalakshmi+physiotherapy+clinic(Dr+Abhilash+NandaPT)/@20.8418913,83.8991438,17z",
+  founder: {
+    "@type": "Person",
+    name: "Dr. Abhilash Nanda",
+    jobTitle: "Physiotherapist, BPT, MPT (Orthopedic)",
+  },
+  makesOffer: [
+    { "@type": "Offer", name: "Physiotherapy clinic session in Sonepur", price: "300", priceCurrency: "INR" },
+    { "@type": "Offer", name: "Physiotherapy home visit in Sonepur", price: "1000", priceCurrency: "INR" },
   ],
   aggregateRating: {
     "@type": "AggregateRating",

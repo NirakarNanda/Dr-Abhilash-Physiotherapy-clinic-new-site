@@ -82,6 +82,7 @@ export function HeroDoctor() {
       <div className="relative z-10 mx-auto max-w-content px-6 pb-4 pt-28 md:px-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-24 lg:pt-32">
         <div className="max-w-xl">
           <h1 className="font-editorial leading-[0.95] text-[var(--hero-ink)]">
+            <span className="sr-only">Bijayalakshmi Physiotherapy Clinic — physiotherapy in Sonepur, Odisha. </span>
             <span className="block text-[19vw] md:text-[8.5rem]">Healing</span>
             <span className="flex items-center gap-6 text-[19vw] italic text-[var(--hero-accent)] md:text-[8.5rem]">
               Here
