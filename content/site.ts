@@ -29,10 +29,10 @@ export const CLINIC = {
   whatsappHref: "https://wa.me/918093284536",
   addressLines: ["Sonepur, Patabhadi, near RTO office", "Sonepur, Odisha 767017"],
   mapsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=Bijayalakshmi+physiotherapy+clinic+(Dr+Abhilash+Nanda+PT),+Patabhadi,+near+RTO+office,+Sonepur,+Odisha+767017",
+    "https://www.google.com/maps/place/Bijayalakshmi+physiotherapy+clinic(Dr+Abhilash+NandaPT)/@20.8418913,83.8965689,17z/data=!3m1!4b1!4m6!3m5!1s0x3a23f330557aa273:0x34182999ff11a86f!8m2!3d20.8418913!4d83.8991438!16s%2Fg%2F11rt_sgp1x?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
   /* No-key Google Maps embed for the map shown next to the address. */
   mapsEmbedUrl:
-    "https://maps.google.com/maps?q=Bijayalakshmi+physiotherapy+clinic+(Dr+Abhilash+Nanda+PT),+Sonepur,+Odisha&z=16&output=embed",
+    "https://maps.google.com/maps?cid=3753796030799390831&z=16&output=embed",
   googleReviewsUrl:
     "https://www.google.com/maps/place/Bijayalakshmi+physiotherapy+clinic(Dr+Abhilash+NandaPT)/@20.8418913,83.8991438,17z/data=!4m8!3m7!1s0x3a23f330557aa273:0x34182999ff11a86f!8m2!3d20.8418913!4d83.8991438!9m1!1b1!16s%2Fg%2F11rt_sgp1x?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
   hours: [
