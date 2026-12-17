@@ -36,6 +36,14 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-icon.png",
+  },
   verification: { google: "gQTmkQkP5t1LLsu4NfWH3kBR2HGGkJ6Nels9GvrZO1Y" },
   title:
     "Physiotherapy in Sonepur | Bijayalakshmi Clinic — Dr. Abhilash Nanda",
